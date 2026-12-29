@@ -122,6 +122,16 @@ ul, ol { padding: 0; list-style: none; }
 }
 .btn--hero-accent:hover { filter: brightness(1.06); transform: translateY(-2px); }
 .btn--hero-accent svg { width: 20px; height: 20px; fill: currentColor; }
+.btn--hero-sms {
+  background: rgba(16, 185, 129, .18);
+  color: #ecfdf5;
+  border: 1.5px solid rgba(52, 211, 153, .65);
+  padding: 15px 20px;
+  font-size: .98rem;
+  font-weight: 800;
+}
+.btn--hero-sms:hover { background: rgba(16, 185, 129, .32); transform: translateY(-1px); }
+.btn--hero-sms svg { width: 19px; height: 19px; fill: #6ee7b7; }
 .btn--dark { background: var(--navy-800); color: #fff; }
 .btn--dark:hover { background: var(--navy-700); }
 .btn--soft { background: var(--blue-50); color: var(--blue-700); border-color: #cfe0f8; }
@@ -561,10 +571,90 @@ ul, ol { padding: 0; list-style: none; }
 .report-spotlight__copy h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 900; color: var(--navy-900); letter-spacing: -.03em; line-height: 1.25; }
 .report-spotlight__copy p { margin-top: 8px; font-size: .95rem; color: var(--slate-600, #475569); line-height: 1.65; }
 .report-spotlight__actions { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
-.btn--spotlight-primary, .btn--spotlight-phone {
+.report-spotlight__actions--3 { grid-template-columns: 1.15fr 1fr 1fr; }
+.btn--spotlight-primary, .btn--spotlight-sms, .btn--spotlight-phone {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  padding: 18px 16px; border-radius: 16px; text-decoration: none; text-align: center;
+  padding: 18px 14px; border-radius: 16px; text-decoration: none; text-align: center; border: none; cursor: pointer; font-family: inherit;
   transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.btn--spotlight-sms {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(5, 150, 105, .26);
+}
+.btn--spotlight-sms:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.btn--spotlight-sms svg { width: 22px; height: 22px; fill: currentColor; margin-bottom: 2px; }
+.btn--spotlight-sms span { font-size: 1rem; font-weight: 900; letter-spacing: -.01em; }
+.btn--spotlight-sms small { font-size: .78rem; color: #d1fae5; font-weight: 700; }
+
+.report-sms-btn {
+  display: inline-flex; flex-direction: column; justify-content: center; gap: 4px;
+  padding: 18px 24px; border-radius: 18px; border: none; cursor: pointer; font-family: inherit; text-align: left;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(5, 150, 105, .28);
+  transition: transform .18s ease, filter .18s ease;
+}
+.report-sms-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.report-sms-btn__label { font-size: .8rem; color: #d1fae5; font-weight: 700; }
+.report-sms-btn__title { font-size: clamp(1.06rem, 1.9vw, 1.24rem); font-weight: 900; letter-spacing: -.02em; }
+
+/* ── 문자·사진·영상 제보 모달 ── */
+.sms-modal__dialog { max-width: 560px; }
+.sms-modal__body { padding: 20px 22px 26px; }
+.sms-form { display: flex; flex-direction: column; gap: 14px; }
+.sms-field { display: flex; flex-direction: column; gap: 6px; }
+.sms-field label { font-size: .88rem; font-weight: 800; color: var(--navy-900, #0c2a5a); }
+.sms-field input[type="text"],
+.sms-field select,
+.sms-field textarea {
+  width: 100%; border: 1.5px solid #cbd5e1; border-radius: 12px;
+  padding: 11px 13px; font-family: inherit; font-size: .95rem; color: #0f172a;
+  background: #fff; transition: border-color .15s ease;
+}
+.sms-field input[type="text"]:focus,
+.sms-field select:focus,
+.sms-field textarea:focus { outline: none; border-color: #059669; box-shadow: 0 0 0 3px rgba(16, 185, 129, .14); }
+.sms-upload-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 16px; border-radius: 12px; cursor: pointer;
+  border: 2px dashed #10b981; background: #ecfdf5; color: #047857;
+  font-weight: 800; font-size: .94rem; transition: background .15s ease;
+}
+.sms-upload-btn:hover { background: #d1fae5; }
+.sms-upload-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.sms-file-info { font-size: .82rem; color: #64748b; }
+.sms-preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 4px; }
+.sms-preview__item { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; background: #f1f5f9; }
+.sms-preview__item img, .sms-preview__item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sms-preview__badge {
+  position: absolute; left: 4px; bottom: 4px; font-size: .68rem; font-weight: 800;
+  background: rgba(15, 23, 42, .75); color: #fff; padding: 2px 6px; border-radius: 6px;
+}
+.sms-preview__remove {
+  position: absolute; right: 4px; top: 4px; width: 22px; height: 22px; border-radius: 999px;
+  border: none; background: rgba(15, 23, 42, .78); color: #fff; font-size: 14px; line-height: 1; cursor: pointer;
+}
+.sms-status {
+  padding: 10px 12px; border-radius: 10px; font-size: .86rem; font-weight: 700;
+  background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
+}
+.sms-status.is-error { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.sms-form__actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 4px; }
+.btn--sms-share {
+  width: 100%; padding: 14px 16px; border-radius: 12px; border: none; cursor: pointer;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff;
+  font-size: .98rem; font-weight: 900; box-shadow: 0 8px 20px rgba(5, 150, 105, .24);
+}
+.btn--sms-share:hover { filter: brightness(1.05); }
+.btn--sms-app {
+  width: 100%; padding: 13px 16px; border-radius: 12px; text-align: center; text-decoration: none;
+  background: var(--navy-900, #0c2a5a); color: #fff; font-size: .95rem; font-weight: 800;
+}
+.btn--sms-app:hover { background: #164084; }
+.sms-note { font-size: .79rem; color: #64748b; line-height: 1.55; }
+@media (max-width: 960px) {
+  .report-spotlight__actions--3 { grid-template-columns: 1fr; }
 }
 .btn--spotlight-primary {
   background: linear-gradient(135deg, #ff7a18 0%, #f5501e 100%);
