@@ -41,7 +41,7 @@
         <a href="#news">현안·소식</a>
         <a href="#videos">현장 영상</a>
         <a href="#plans">앞으로의 계획</a>
-        <a href="#report">제보 안내</a>
+        <a class="nav__highlight" href="#report">제보와 의견제시</a>
       </nav>
 
       <div class="site-header__actions">
@@ -72,12 +72,16 @@
             2026년의 기록을 월간지와 소식 카드로 만나보세요.
           </p>
           <div class="hero__cta">
+            <a class="btn btn--hero-accent" href="https://docs.google.com/forms/d/e/1FAIpQLSfehtSDRurs_x2QTPzlw5a1U1NVmlTXk8lH3o3lcwiUXvgJOA/viewform" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2Z"/></svg>
+              제보와 의견제시
+            </a>
             <button class="btn btn--hero-primary" type="button" data-open-latest>
               최신호 보기 <span aria-hidden="true">→</span>
             </button>
             <a class="btn btn--hero-ghost" href="tel:052-211-6532">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1l-2.23 2.2Z"/></svg>
-              소식 제보 052-211-6532
+              전화로 제보하기 052-211-6532
             </a>
           </div>
 
@@ -114,6 +118,31 @@
               </div>
               <button class="btn btn--dark btn--sm" type="button" data-open-latest>호 보기</button>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 제보와 의견제시 메인 배너 ───────────────────────── -->
+    <section class="report-spotlight" aria-labelledby="spotlightTitle">
+      <div class="container">
+        <div class="report-spotlight__box">
+          <div class="report-spotlight__copy">
+            <p class="report-spotlight__eyebrow">상인·주민 소통 창구</p>
+            <h2 id="spotlightTitle">제보와 의견제시</h2>
+            <p>불편 사항, 시설 정비 요청, 상권 행사·지원사업 의견을 내용·사진·영상과 함께 간편하게 등록해 주세요.</p>
+          </div>
+          <div class="report-spotlight__actions">
+            <a class="btn btn--spotlight-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfehtSDRurs_x2QTPzlw5a1U1NVmlTXk8lH3o3lcwiUXvgJOA/viewform" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm1 14h-2v2h-2v-2H9v-2h2v-2h2v2h2v2Zm-2-7V3.5L18.5 9H13Z"/></svg>
+              <span>제보·의견 등록하기</span>
+              <small>내용·사진·영상 접수</small>
+            </a>
+            <a class="btn btn--spotlight-phone" href="tel:052-211-6532">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1l-2.23 2.2Z"/></svg>
+              <span>전화로 제보하기</span>
+              <small>052-211-6532</small>
+            </a>
           </div>
         </div>
       </div>
@@ -246,30 +275,36 @@
       </div>
     </section>
 
-    <!-- ───────────────────────── 제보 안내 ───────────────────────── -->
+    <!-- ───────────────────────── 제보와 의견제시 ───────────────────────── -->
     <section class="section section--report" id="report" aria-labelledby="reportTitle">
       <div class="container">
         <div class="report-panel">
           <div class="report-panel__copy">
-            <p class="eyebrow eyebrow--light">제보 안내</p>
+            <p class="eyebrow eyebrow--light">제보와 의견제시</p>
             <h2 id="reportTitle">대표님들의 제보가<br>다음 호를 만듭니다</h2>
             <p class="report-panel__lead">
               상가 주변의 불편, 고쳐졌으면 하는 시설, 상권에 도움이 될 행사나 지원사업 소식이 있다면
-              편하게 알려주세요. 상인회가 확인하고 다음 월간지와 홈페이지에 반영합니다.
+              편하게 알려주세요. 내용과 사진·영상을 등록해 주시면 상인회가 확인하고 다음 월간지와 홈페이지에 반영합니다.
             </p>
-            <a class="report-phone" href="tel:052-211-6532">
-              <span class="report-phone__label">상인회 소식 제보 및 문의</span>
-              <span class="report-phone__num">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1l-2.23 2.2Z"/></svg>
-                052-211-6532
-              </span>
-            </a>
+            <div class="report-actions">
+              <a class="report-form-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfehtSDRurs_x2QTPzlw5a1U1NVmlTXk8lH3o3lcwiUXvgJOA/viewform" target="_blank" rel="noopener noreferrer">
+                <span class="report-form-btn__label">온라인으로 간편 접수 · 내용·사진·영상</span>
+                <span class="report-form-btn__title">제보와 의견제시 등록하기 →</span>
+              </a>
+              <a class="report-phone" href="tel:052-211-6532">
+                <span class="report-phone__label">전화로 제보하기</span>
+                <span class="report-phone__num">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1l-2.23 2.2Z"/></svg>
+                  052-211-6532
+                </span>
+              </a>
+            </div>
           </div>
           <div class="report-panel__side">
             <ol class="steps">
               <li class="step">
                 <span class="step__num">1</span>
-                <div><strong>제보</strong><p>전화·문자로 장소와 상황을 알려주세요. 사진이 있으면 더 좋습니다.</p></div>
+                <div><strong>제보·의견 등록</strong><p>위 버튼으로 내용·사진·영상을 올리거나, 전화(052-211-6532)로 장소와 상황을 알려주세요.</p></div>
               </li>
               <li class="step">
                 <span class="step__num">2</span>
