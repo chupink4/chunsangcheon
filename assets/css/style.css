@@ -557,7 +557,7 @@ ul, ol { padding: 0; list-style: none; }
 /* ── 메인 상단 제보와 의견제시 스포트라이트 배너 ── */
 .report-spotlight { padding: 0; margin-top: -34px; position: relative; z-index: 5; }
 .report-spotlight__box {
-  display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center;
+  display: grid; grid-template-columns: 0.9fr 1.4fr; gap: 24px; align-items: center;
   background: #fff;
   border: 2px solid #ffd5bd;
   border-radius: 24px;
