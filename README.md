@@ -60,14 +60,13 @@ chunsangcheon-site/
 3. 1~2분 뒤 `https://<계정명>.github.io/chunsangcheon-site/` 에서 열립니다.
 
 > 💡 무료 계정에서 Pages를 쓰려면 저장소가 **public**이어야 합니다.
-> 공개 전에는 `index.html`의 `<meta name="robots" content="noindex, nofollow">` 때문에
-> 검색 결과에 노출되지 않습니다.
+> 2026-12-30부터 검색 노출을 켰습니다(`index.html`의 `<meta name="robots" content="index, follow">`, `robots.txt`, `sitemap.xml` 추가).
 
-### 검색 노출 켜기
-`index.html` 7~9번째 줄의 아래 한 줄을 지우거나 `index, follow`로 바꾸면 됩니다.
+### 검색 노출 끄기·켜기
+`index.html` `<head>`의 아래 한 줄을 `index, follow` 또는 `noindex, nofollow`로 바꾸면 됩니다.
 
 ```html
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 ```
 
 ## 4. 내용 수정·추가 가이드 (핵심: `assets/js/data.js`만 편집)
