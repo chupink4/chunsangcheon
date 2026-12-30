@@ -580,8 +580,16 @@
     if (!box) return;
     var m = DATA.merchants || {};
     var items = m.items || [];
+    var adj = m.adjacent || {};
+    var adjNames = adj.names || [];
+    var adjLabel = adj.label || '인접 상점가';
     box.innerHTML = items.map(function (name, i) {
-      return '<li class="merchant"><span class="merchant__no">' + (i + 1) + '</span>' + esc(name) + '</li>';
+      var isAdj = adjNames.indexOf(name) >= 0;
+      if (!isAdj) {
+        return '<li class="merchant"><span class="merchant__no">' + (i + 1) + '</span>' + esc(name) + '</li>';
+      }
+      return '<li class="merchant merchant--adjacent"><span class="merchant__no">' + (i + 1) + '</span>' +
+        '<span class="merchant__name">' + esc(name) + ' <span class="merchant__tag">' + esc(adjLabel) + '</span></span></li>';
     }).join('');
     var note = $('#merchantNote');
     if (note) note.textContent = m.note || '';

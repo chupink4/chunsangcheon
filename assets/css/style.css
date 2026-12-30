@@ -1003,6 +1003,9 @@ a.record-card .record-card__media img { object-fit: contain; object-position: to
   border-radius: 10px; padding: 8px 10px; font-size: .84rem; font-weight: 600; color: var(--ink); min-width: 0;
 }
 .merchant__no { flex: none; width: 22px; height: 22px; border-radius: 6px; background: #e3edfb; color: var(--blue-700); font-size: .68rem; font-weight: 800; display: grid; place-items: center; }
+.merchant__name { min-width: 0; }
+.merchant--adjacent { background: #fffaf2; border-color: #f3ddb8; }
+.merchant__tag { display: inline-block; margin-left: 2px; padding: 0 5px; border: 1px solid #f0cf9a; border-radius: 999px; background: #fdf1dc; color: #a15c07; font-size: .64rem; font-weight: 800; line-height: 1.55; letter-spacing: -.01em; white-space: nowrap; vertical-align: 1px; }
 .merchant-note { margin-top: 12px; font-size: .76rem; color: var(--muted); line-height: 1.6; }
 
 /* ── 자료실 이미지 모달 ───────────────────────────────────── */
