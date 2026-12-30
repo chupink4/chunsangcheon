@@ -29,11 +29,20 @@
   // 최신호부터(월 내림차순, 같은 달은 1→6번 순)
   var issuesDesc = DATA.issues.slice().sort(function (a, b) { return b.vol - a.vol; });
   var issuesAsc = DATA.issues.slice().sort(function (a, b) { return a.vol - b.vol; });
+  function isRecord(a) { return !!a && a.month === 'record'; }
+  function cmpRecordAsc(a, b) { return String(a.date || '').localeCompare(String(b.date || '')) || (a.no - b.no); }
+  var recordsAsc = DATA.articles.filter(isRecord).sort(cmpRecordAsc);
   var articlesDesc = DATA.articles.slice().sort(function (a, b) {
-    if (a.month !== b.month) return a.month < b.month ? 1 : -1;
+    if (a.month !== b.month) {
+      if (a.month === 'record') return -1;
+      if (b.month === 'record') return 1;
+      return a.month < b.month ? 1 : -1;
+    }
+    if (a.month === 'record') return cmpRecordAsc(b, a);
     return a.no - b.no;
   });
   function artsOfMonth(month) {
+    if (month === 'record') return recordsAsc.slice();
     return articlesDesc.filter(function (a) { return a.month === month; }).sort(function (a, b) { return a.no - b.no; });
   }
 
@@ -126,6 +135,12 @@
         '<span class="month-btn__count">' + count + '건</span>' +
       '</button>';
     }).join('');
+    if (recordsAsc.length) {
+      var recActive = state.month === 'record';
+      html += '<button type="button" class="month-btn month-btn--record' + (recActive ? ' is-active' : '') + '" data-month="record" aria-pressed="' + recActive + '" title="상인회 활동 기록">' +
+        '<span class="month-btn__vol">RECORD</span><span class="month-btn__label">기록</span><span class="month-btn__count">' + recordsAsc.length + '건</span>' +
+      '</button>';
+    }
     rail.innerHTML = html;
   }
 
@@ -169,6 +184,7 @@
       var iss = ISSUE[a.month];
       var hay = [
         a.title, a.summary, a.body, (a.points || []).join(' '), a.statusText,
+        a.dateLabel || '', isRecord(a) ? '상인회 기록 자료실' : '',
         CAT[a.category] ? CAT[a.category].label : '', iss ? iss.monthLabel : '',
         (a.contacts || []).map(function (c) { return [c.org, c.person, c.phone, c.label].filter(Boolean).join(' '); }).join(' ')
       ].join(' ').toLowerCase();
@@ -194,7 +210,7 @@
     return '<article class="news-card" tabindex="0" role="button" aria-label="' + esc(a.title) + ' 자세히 보기" data-open-article="' + a.id + '" style="--cat:' + c.color + ';--cat-bg:' + c.bg + '">' +
       '<div class="news-card__media">' +
         '<img src="' + a.image + '" alt="' + esc(a.title) + ' 관련 사진" loading="lazy" width="640" height="400">' +
-        '<span class="news-card__issue">Vol.' + a.vol + ' · ' + Number(a.month.slice(5, 7)) + '월호</span>' +
+        '<span class="news-card__issue">' + (isRecord(a) ? '상인회 기록 · ' + esc(a.dateLabel || '') : 'Vol.' + a.vol + ' · ' + Number(a.month.slice(5, 7)) + '월호') + '</span>' +
       '</div>' +
       '<div class="news-card__body">' +
         '<div class="news-card__tags">' +
@@ -345,6 +361,7 @@
     var top = stack[stack.length - 1];
     if (!top) return;
     if (top.type === 'issue') renderIssueView(top.month);
+    else if (top.type === 'resource') renderResourceView(top.id);
     else renderArticleView(top.id);
   }
 
@@ -365,7 +382,7 @@
     var prevIss = ascIdx > 0 ? issuesAsc[ascIdx - 1] : null;
     var nextIss = ascIdx < issuesAsc.length - 1 ? issuesAsc[ascIdx + 1] : null;
 
-    modalDialog.classList.remove('modal__dialog--article');
+    modalDialog.classList.remove('modal__dialog--article', 'modal__dialog--resource');
     modalTopTitle.textContent = '월간지 크게 보기';
     zoom = 1;
 
@@ -417,6 +434,7 @@
   function renderArticleView(id) {
     var a = ART[id];
     if (!a) return;
+    var rec = isRecord(a);
     var iss = ISSUE[a.month];
     var c = CAT[a.category] || { label: '', color: '#1d4ed8', bg: '#e7efff' };
     var st = a.statusType;
@@ -424,9 +442,13 @@
     var idx = monthArts.indexOf(a);
     var prevA = idx > 0 ? monthArts[idx - 1] : null;
     var nextA = idx < monthArts.length - 1 ? monthArts[idx + 1] : null;
+    var volLabel = rec
+      ? '상인회 기록 · ' + esc(a.dateLabel || '')
+      : 'Vol.' + a.vol + ' · ' + esc(iss.monthLabel) + ' · ' + a.no + '번 소식';
 
+    modalDialog.classList.remove('modal__dialog--resource');
     modalDialog.classList.add('modal__dialog--article');
-    modalTopTitle.textContent = 'Vol.' + a.vol + ' · ' + iss.monthLabel;
+    modalTopTitle.textContent = rec ? ('상인회 기록 · ' + (a.dateLabel || '')) : ('Vol.' + a.vol + ' · ' + iss.monthLabel);
 
     var contactsHtml = '';
     if (a.contacts && a.contacts.length) {
@@ -442,25 +464,31 @@
         '</div>';
     }
 
+    var sourceHtml = rec
+      ? '<div class="article-source">' +
+          '<div class="article-source__text">출처 · <strong>천상천 상인회 자료실</strong><br>' + esc(a.dateLabel || '') + ' · 상인회 보관 자료를 바탕으로 정리</div>' +
+        '</div>'
+      : '<div class="article-source">' +
+          '<div class="article-source__text">출처 · <strong>' + esc(DATA.meta.newsletter) + ' ' + esc(iss.monthLabel) + ' (Vol. ' + iss.vol + ')</strong><br>' + esc(iss.publishedLabel) + ' 발행</div>' +
+          '<div class="article-source__actions">' +
+            '<button type="button" class="btn btn--soft btn--sm" data-open-issue="' + a.month + '">이 호 월간지 보기</button>' +
+            '<a class="btn btn--outline btn--sm" href="' + iss.pdf + '" target="_blank" rel="noopener">원본 PDF</a>' +
+          '</div>' +
+        '</div>';
+
     modalBody.innerHTML =
       '<div class="article-media"><img src="' + a.image + '" alt="' + esc(a.title) + ' 관련 사진"></div>' +
       '<div class="article-content">' +
         '<div class="article-tags">' +
           '<span class="badge badge--cat" style="--cat:' + c.color + ';--cat-bg:' + c.bg + '">' + esc(c.label) + '</span>' +
           '<span class="status status--' + st + '">' + esc(a.statusText) + '</span>' +
-          '<span class="badge" style="background:#eef2f7;color:#475569">Vol.' + a.vol + ' · ' + esc(iss.monthLabel) + ' · ' + a.no + '번 소식</span>' +
+          '<span class="badge" style="background:#eef2f7;color:#475569">' + volLabel + '</span>' +
         '</div>' +
         '<h2 id="modalTitle">' + esc(a.title) + '</h2>' +
         (a.points && a.points.length ? '<ul class="article-points">' + a.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : '') +
         '<p class="article-body">' + esc(a.body) + '</p>' +
         contactsHtml +
-        '<div class="article-source">' +
-          '<div class="article-source__text">출처 · <strong>' + esc(DATA.meta.newsletter) + ' ' + esc(iss.monthLabel) + ' (Vol. ' + iss.vol + ')</strong><br>' + esc(iss.publishedLabel) + ' 발행</div>' +
-          '<div class="article-source__actions">' +
-            '<button type="button" class="btn btn--soft btn--sm" data-open-issue="' + a.month + '">이 호 월간지 보기</button>' +
-            '<a class="btn btn--outline btn--sm" href="' + iss.pdf + '" target="_blank" rel="noopener">원본 PDF</a>' +
-          '</div>' +
-        '</div>' +
+        sourceHtml +
         '<div class="article-pager">' +
           '<button type="button" data-open-article="' + (prevA ? prevA.id : '') + '"' + (prevA ? '' : ' disabled') + '>◀ ' + (prevA ? esc(prevA.title) : '이전 소식 없음') + '</button>' +
           '<button type="button" data-open-article="' + (nextA ? nextA.id : '') + '"' + (nextA ? '' : ' disabled') + '>' + (nextA ? esc(nextA.title) : '다음 소식 없음') + ' ▶</button>' +
@@ -469,6 +497,126 @@
 
     var body = modalBody;
     if (body) body.scrollTop = 0;
+  }
+
+  /* ── 상인회 발자취 · 자료실 · 가맹점 ─────────────────────── */
+  var RECMAP = {};
+  (DATA.resources || []).forEach(function (r) { RECMAP[r.id] = r; });
+  var REC_STATE = { group: 'all', limit: 12 };
+
+  function renderMilestones() {
+    var box = $('#milestoneList');
+    if (!box) return;
+    box.innerHTML = (DATA.milestones || []).map(function (m) {
+      return '<button type="button" class="milestone" data-open-article="' + m.articleId + '" aria-label="' + esc(m.title) + ' 기록 보기">' +
+        '<span class="milestone__top"><span class="milestone__date">' + esc(m.dateLabel) + '</span><span class="milestone__tag">' + esc(m.tag) + '</span></span>' +
+        '<span class="milestone__title">' + esc(m.title) + '</span>' +
+        '<span class="milestone__desc">' + esc(m.desc) + '</span>' +
+        '<span class="milestone__more">기록 보기 <span aria-hidden="true">→</span></span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderRecordChips() {
+    var box = $('#recordChips');
+    if (!box) return;
+    var groups = DATA.resourceGroups || [];
+    var all = DATA.resources || [];
+    box.innerHTML = groups.map(function (g) {
+      var count = g.id === 'all' ? all.length : all.filter(function (r) { return r.group === g.id; }).length;
+      var active = REC_STATE.group === g.id;
+      return '<button type="button" class="cat-chip' + (active ? ' is-active' : '') + '" style="--cat:' + g.color + ';--cat-bg:#eef4fd" data-rec="' + g.id + '" aria-pressed="' + active + '"><span class="dot"></span>' + esc(g.label) + '<span class="cnt">' + count + '</span></button>';
+    }).join('');
+  }
+
+  function recordCard(r) {
+    var inner =
+      '<div class="record-card__media">' +
+        '<img src="' + r.thumb + '" alt="' + esc(r.title) + '" loading="lazy" width="640" height="420">' +
+        '<span class="record-card__kind">' + (r.kind === 'pdf' ? 'PDF' : '이미지') + '</span>' +
+      '</div>' +
+      '<div class="record-card__body">' +
+        '<div class="record-card__meta"><span>' + esc(r.dateLabel) + '</span><span>' + esc(r.meta) + '</span></div>' +
+        '<h3 class="record-card__title">' + esc(r.title) + '</h3>' +
+        '<p class="record-card__desc">' + esc(r.desc) + '</p>' +
+        '<span class="record-card__more">' + (r.kind === 'pdf' ? 'PDF 보기' : '크게 보기') + ' <span aria-hidden="true">→</span></span>' +
+      '</div>';
+    if (r.kind === 'pdf') {
+      return '<a class="record-card" href="' + r.file + '" target="_blank" rel="noopener" aria-label="' + esc(r.title) + ' PDF 열기">' + inner + '</a>';
+    }
+    return '<button type="button" class="record-card" data-open-resource="' + r.id + '" aria-label="' + esc(r.title) + ' 크게 보기">' + inner + '</button>';
+  }
+
+  function renderRecords() {
+    var grid = $('#recordGrid');
+    if (!grid) return;
+    var all = DATA.resources || [];
+    var list = all.filter(function (r) { return REC_STATE.group === 'all' || r.group === REC_STATE.group; });
+    var shown = list.slice(0, REC_STATE.limit);
+    grid.innerHTML = shown.map(recordCard).join('');
+    var count = $('#recordCount');
+    if (count) {
+      count.innerHTML = (REC_STATE.group === 'all' ? '전체 자료 <strong>' + all.length + '</strong>건' : '자료 <strong>' + list.length + '</strong>건') +
+        (list.length > shown.length ? ' · 지금 ' + shown.length + '건 표시' : '');
+    }
+    var more = $('#recordMore');
+    if (more) {
+      var remain = list.length - shown.length;
+      more.hidden = remain <= 0;
+      var mc = $('#recordMoreCount');
+      if (mc) mc.textContent = remain > 0 ? '(' + remain + '건)' : '';
+    }
+    var empty = $('#recordEmpty');
+    if (empty) empty.hidden = list.length !== 0;
+    $$('#recordChips .cat-chip').forEach(function (b) {
+      var on = b.getAttribute('data-rec') === REC_STATE.group;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on);
+    });
+  }
+
+  function renderMerchants() {
+    var box = $('#merchantList');
+    if (!box) return;
+    var m = DATA.merchants || {};
+    var items = m.items || [];
+    box.innerHTML = items.map(function (name, i) {
+      return '<li class="merchant"><span class="merchant__no">' + (i + 1) + '</span>' + esc(name) + '</li>';
+    }).join('');
+    var note = $('#merchantNote');
+    if (note) note.textContent = m.note || '';
+    var cnt = $('#merchantCount');
+    if (cnt) cnt.textContent = m.countLabel || (items.length + '개소');
+    var pdf = $('#merchantPdf');
+    if (pdf && m.listPdf) pdf.setAttribute('href', m.listPdf);
+  }
+
+  function renderResourceView(id) {
+    var r = RECMAP[id];
+    if (!r) return;
+    modalDialog.classList.remove('modal__dialog--article');
+    modalDialog.classList.add('modal__dialog--resource');
+    modalTopTitle.textContent = '자료실 · ' + r.title;
+    var extra = (r.downloads || []).map(function (d) {
+      return '<a class="btn btn--outline" href="' + d.href + '" download>' + esc(d.label) + '</a>';
+    }).join('');
+    modalBody.innerHTML =
+      '<div class="resource-view">' +
+        '<div class="resource-view__stage"><img src="' + r.file + '" alt="' + esc(r.title) + '"></div>' +
+        '<div class="resource-view__info">' +
+          '<div class="article-tags">' +
+            '<span class="badge" style="background:#eef2f7;color:#475569">' + esc(r.dateLabel) + '</span>' +
+            '<span class="badge" style="background:#eef2f7;color:#475569">' + esc(r.meta) + '</span>' +
+          '</div>' +
+          '<h2 id="modalTitle">' + esc(r.title) + '</h2>' +
+          '<p class="resource-view__desc">' + esc(r.desc) + '</p>' +
+          '<div class="resource-view__actions">' +
+            '<a class="btn btn--outline" href="' + r.file + '" target="_blank" rel="noopener">새 창에서 크게 보기</a>' +
+            '<a class="btn btn--pdf" href="' + r.file + '" download>원본 이미지 저장</a>' + extra +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    if (modalBody) modalBody.scrollTop = 0;
   }
 
   /* ── 모달에서 데이터 열기 ────────────────────────────────── */
@@ -481,6 +629,11 @@
     if (!ART[id]) return;
     if (push) navigate({ type: 'article', id: id });
     else { stack = [{ type: 'article', id: id }]; renderTop(); showModal(); }
+  }
+  function openResource(id, push) {
+    if (!RECMAP[id]) return;
+    if (push) navigate({ type: 'resource', id: id });
+    else { stack = [{ type: 'resource', id: id }]; renderTop(); showModal(); }
   }
 
   /* ── 이벤트 연결 ─────────────────────────────────────────── */
@@ -511,6 +664,19 @@
         else openArticle(id, false);
         return;
       }
+      var resBtn = t.closest('[data-open-resource]');
+      if (resBtn) {
+        var rid = resBtn.getAttribute('data-open-resource');
+        if (!rid) return;
+        if (modal && modal.contains(resBtn)) openResource(rid, true);
+        else openResource(rid, false);
+        return;
+      }
+      var recChip = t.closest('#recordChips [data-rec]');
+      if (recChip) {
+        REC_STATE.group = recChip.getAttribute('data-rec'); REC_STATE.limit = 12; renderRecords(); return;
+      }
+      if (t.closest('#recordMore')) { REC_STATE.limit += 12; renderRecords(); return; }
       var catJump = t.closest('[data-cat-jump]');
       if (catJump) {
         state.cat = catJump.getAttribute('data-cat-jump');
@@ -570,6 +736,11 @@
         if (card && e.target === card) {
           e.preventDefault();
           openArticle(card.getAttribute('data-open-article'), false);
+        }
+        var rcard = e.target.closest('.record-card[data-open-resource]');
+        if (rcard && e.target === rcard) {
+          e.preventDefault();
+          openResource(rcard.getAttribute('data-open-resource'), false);
         }
       }
     });
@@ -636,7 +807,7 @@
           if (byId[id]) byId[id].classList.add('is-active');
         });
       }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
-      ['about', 'archive', 'news', 'videos', 'plans', 'report'].forEach(function (id) {
+      ['about', 'archive', 'news', 'records', 'videos', 'plans', 'report'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) io.observe(el);
       });
@@ -653,6 +824,10 @@
     renderNews();
     renderVideos();
     renderPlans();
+    renderMilestones();
+    renderRecordChips();
+    renderRecords();
+    renderMerchants();
     bindEvents();
   }
 
@@ -660,5 +835,5 @@
   else init();
 
   // 디버깅·확장용 공개 API
-  window.CSC_APP = { openIssue: openIssue, openArticle: openArticle, closeModal: closeModal, data: DATA };
+  window.CSC_APP = { openIssue: openIssue, openArticle: openArticle, openResource: openResource, closeModal: closeModal, data: DATA };
 })();

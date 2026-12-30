@@ -1,7 +1,7 @@
 /* ============================================================================
  * 천상천 상인회 홈페이지 데이터 (data.js)
  * ----------------------------------------------------------------------------
- * 2026년 5월호 ~ 12월호 「천상천 상인회 월간지」 8권에서 추출한 내용입니다.
+ * 2026년 5월호 ~ 12월호 「천상천 상인회 월간지」 8권과 상인회 보관 자료(기록·자료실)입니다.
  * 앞으로 새 호를 추가하거나 내용을 고칠 때는 이 파일만 편집하면 됩니다.
  *
  * ▶ 새 호 추가 순서
@@ -11,12 +11,11 @@
  *   4) 아래 issues 배열 맨 끝에 새 항목 추가
  *   5) articles 배열에 새 기사 항목들 추가 (id는 "2026-13-1" 형식)
  *
+ * ▶ 상인회 기록(월간지 외 자료): articles 중 month가 "record"인 항목
+ *   - milestones(발자취), resources(자료실), merchants(온누리 가맹점 목록)
+ *
  * ▶ 유튜브 현장 영상을 추가할 때 (videos 배열)
- *   videos: [
- *     { title: "영상 제목", youtubeId: "dQw4w9WgXcQ", date: "2026-12-20", desc: "한 줄 설명" }
- *     // 또는 url: "https://www.youtube.com/watch?v=..." 형식도 지원
- *   ]
- *   → 영상이 1개 이상 있으면 16:9 반응형 유튜브 플레이어로 자동 표시됩니다.
+ *   videos: [ { title: "영상 제목", youtubeId: "...", date: "2026-12-20", desc: "한 줄 설명" } ]
  *
  * ▶ 카테고리 id : pedestrian(보행·교통 안전) / environment(환경·정비)
  *                 / commerce(상권 활성화·행사) / admin(민원·행정)
@@ -36,7 +35,9 @@ window.CSC_DATA = {
     "footerNote": "천상천 상인회는 상인 여러분의 권익 보호와 지역 상권 활성화를 위해 항상 함께하겠습니다.",
     "year": 2026,
     "rangeLabel": "2026 Vol.05 ~ Vol.12",
-    "latestMonth": "2026-12"
+    "latestMonth": "2026-12",
+    "recordsLabel": "2026 상인회 기록",
+    "recordsRangeLabel": "2026.02 ~ 2026.08"
   },
   "categories": [
     {
@@ -1231,6 +1232,271 @@ window.CSC_DATA = {
       "statusText": "민원 접수·전달",
       "contacts": [],
       "image": "assets/articles/2026-12-6.jpg"
+    },
+    {
+      "id": "rec-2026-02-19",
+      "month": "record",
+      "vol": 0,
+      "no": 1,
+      "date": "2026-02-19",
+      "dateLabel": "2026.2.19~21",
+      "title": "온라인 창립총회… 회원 63명, 5개 안건 원안 가결",
+      "points": [
+        "2026년 2월 19일~21일, 공식 단톡방에서 사흘간 온라인 개최",
+        "상인회 등록·정관(3無 원칙)·임원 선출·재산내역·사업계획 모두 가결",
+        "인접 블록 확대 안건도 찬성 46명으로 통과"
+      ],
+      "summary": "천상천 골목형상점가 상인회가 2월 19일부터 21일까지 사흘간 온라인 창립총회를 열고, 상인회 등록 신청과 정관 확정, 임원 선출 등 5개 안건을 모두 원안대로 의결했습니다.",
+      "body": "천상천 상인회는 2026년 2월 19일부터 21일까지 공식 단톡방에서 제1회 창립총회를 개최했습니다. 총회에는 정회원 63명이 참여했으며, 회의는 온라인 의결 방식으로 진행됐습니다.\n\n총회에서는 △울주군에 '골목형상점가 상인회' 등록을 신청하는 건 △'회비 無·강요 無·격식 無' 3無 원칙을 담은 정관(규약) 확정의 건 △회장 및 총무·이사·감사 선출의 건 △재산내역 승인의 건 △2026년도 사업계획 및 예산안 승인의 건이 상정되어 모두 원안대로 가결됐습니다.\n\n총회 말미에는 인접 블록 상가의 추가 가입과 상인회 구역 확대를 묻는 긴급 추가안건이 상정돼 회원 49명이 참여한 가운데 적극 찬성 46명, 조건부 찬성 3명으로 가결됐습니다. 상인회 사무소는 울주군 범서읍 천상리 평천길 95에 두기로 했습니다.\n\n이번 창립총회 의결을 바탕으로 상인회는 정관·회의록·회원 명부를 갖춰 울주군청에 골목형상점가 지정과 상인회 등록을 신청했습니다.",
+      "category": "commerce",
+      "statusType": "done",
+      "statusText": "창립 총회 완료",
+      "contacts": [],
+      "image": "assets/records/cover-rec-2026-02-19.jpg",
+      "sourceLabel": "천상천 상인회 자료실",
+      "sourceNote": "상인회 보관 자료를 바탕으로 정리"
+    },
+    {
+      "id": "rec-2026-02-21",
+      "month": "record",
+      "vol": 0,
+      "no": 2,
+      "date": "2026-02-21",
+      "dateLabel": "2026.2.21",
+      "title": "제1기 임원진 임명… 회장에 한재호 대표",
+      "points": [
+        "회장 한재호(화이트세탁소) 등 제1기 임원진 7명 구성",
+        "2월 21일 임명장 수여",
+        "천상5길·6길·중앙길·한라상가 블록별 총무 체제"
+      ],
+      "summary": "천상천 상인회는 2026년 2월 21일 제1기 임원진을 임명했습니다. 회장에는 한재호 화이트세탁소 대표가 맡았고, 감사·이사와 블록별 총무로 임원진을 구성했습니다.",
+      "body": "천상천 상인회는 2026년 2월 21일 창립총회 의결에 따라 제1기 임원진에게 임명장을 수여했습니다.\n\n회장에는 한재호 화이트세탁소 대표가 임명됐습니다. 감사는 대구반야월막창 범서점, 이사는 성우과일 대표가 맡았으며, 총무는 천상5길 명동칼국수, 천상6길 핑크나라, 천상중앙길 까만눈안경, 한라상가 여장부한우식육점 대표가 각각 맡아 블록별 소통과 실무를 담당하게 됐습니다.\n\n상인회는 회장·감사·이사 각 1명과 블록별 총무 4명 등 7명의 임원진을 중심으로 온라인 중심의 간결한 운영을 이어가고 있습니다. 회비·강요·격식이 없는 '3無' 원칙도 정관에 명시됐습니다.",
+      "category": "commerce",
+      "statusType": "done",
+      "statusText": "제1기 임원진 구성",
+      "contacts": [],
+      "image": "assets/records/cover-rec-2026-02-21.jpg",
+      "sourceLabel": "천상천 상인회 자료실",
+      "sourceNote": "상인회 보관 자료를 바탕으로 정리"
+    },
+    {
+      "id": "rec-2026-02-20",
+      "month": "record",
+      "vol": 0,
+      "no": 3,
+      "date": "2026-02-20",
+      "dateLabel": "2026.2.20",
+      "title": "천상초 어린이보호구역 확대, 상인회 의견서 제출",
+      "points": [
+        "천상초 어린이보호구역 확대(핑크나라~벽산아파트 앞 교차로)에 전적으로 동의",
+        "공영주차장 확충 등 현실적인 주차 대책 병행 건의",
+        "상습 불법주차·통행 방해 차량 상시 단속 요구"
+      ],
+      "summary": "천상천 상인회가 2026년 2월 20일 울주군에 천상초등학교 어린이보호구역 확대 지정에 관한 의견서를 제출했습니다. 확대 지정에 동의하면서도 주차 공간 확보 대책과 상시 단속을 함께 요청했습니다.",
+      "body": "천상천 상인회는 2026년 2월 20일(문서번호 CSMC-2026-02-20-01) 울주군수와 교통정책과장, 범서읍장에게 '천상초등학교 어린이보호구역 확대 지정 및 통학로 안전 확보에 관한 상인회 의견서'를 제출했습니다. 의견서는 당시 63개 점포로 구성된 상인회 명의로 냈습니다.\n\n의견서에 따르면 천상6길 구간은 하루 약 1,000여 명의 학생이 통학하는 주요 도로지만, 도로 양측 불법 주차와 적치물로 아이들이 도로 중앙으로 내몰리고 대형 버스·화물차의 상습 주차로 시야가 가려지는 위험이 제기됐습니다.\n\n상인회는 어린이보호구역 확대 지정에 전적으로 동의하면서도, 상인과 이용객의 불편을 줄일 수 있도록 공영주차장 확충 등 현실적인 주차 공간 확보 대책을 함께 마련해 달라고 요청했습니다. 또 단순 계도가 아닌 상습 대형 차량 불법 주차와 통행 방해 행위에 대한 강력한 상시 단속 체계를 구축해 줄 것을 건의했습니다.\n\n앞서 울주군은 2026년 2월 3일 범서읍에서 어린이보호구역 확대 지정 관련 주민설명회(14:00~16:00)를 열고 주민 의견을 수렴했습니다.",
+      "category": "pedestrian",
+      "statusType": "request",
+      "statusText": "의견서 제출",
+      "contacts": [],
+      "image": "assets/records/cover-rec-2026-02-20.jpg",
+      "sourceLabel": "천상천 상인회 자료실",
+      "sourceNote": "상인회 보관 자료를 바탕으로 정리"
+    },
+    {
+      "id": "rec-2026-03-04",
+      "month": "record",
+      "vol": 0,
+      "no": 4,
+      "date": "2026-03-04",
+      "dateLabel": "2026.2.24~3.4",
+      "title": "천상중앙길 주정차 단속, 회원 투표로 공식 의견 결정",
+      "points": [
+        "회원 79명 중 58명 참여(투표율 73.4%), 2안 36표로 최종 선정",
+        "단속 종료 22시→20시 원복, 유예 10분→20분 확대 요구",
+        "울주군청·울주경찰서에 공문 전달… 3개월 시범 운영 제안"
+      ],
+      "summary": "천상천 상인회가 천상중앙길 주정차 단속 시간 연장 문제를 두고 회원 투표를 진행해 '오전 8시~오후 8시, 20분 유예' 안을 공식 의견으로 확정하고 울주군과 경찰서에 원복·유예 연장을 건의했습니다.",
+      "body": "2026년 2월 24일 천상천 상인회는 천상중앙길 주정차 단속 시간이 기존 오후 8시에서 오후 10시로 연장된 데 대해 회원 의견을 수렴하는 투표를 진행했습니다. 병원·약국 등은 진료·조제에 10분이 촉박하고 상하차·포장 주문에도 현실적인 유예가 필요하다는 의견이 바탕이 됐습니다.\n\n투표에는 대상 79명 중 58명이 참여해 투표율 73.42%를 기록했습니다. △오전 8시~오후 8시·10분 유예 14표 △오전 8시~오후 8시·20분 유예 36표 △오전 8시~오후 10시·10분 유예 1표 △오전 8시~오후 10시·20분 유예 4표로, 2안이 최종 공식 의견으로 선정됐습니다.\n\n상인회는 2026년 3월 4일 울주군수(교통정책과장)와 울주경찰서장(교통과장)에게 공문을 보내 △단속 종료 시간 22시→20시 원상복구 △단속 유예 10분→20분 확대를 요구했습니다. 아울러 3개월간 시범 운영 후 교통사고 발생률과 교통 흐름을 분석해 재협의하자는 대안과, 상인회 차원의 '이중 주차 금지·장기 주차 방지' 캠페인 약속도 함께 제안했습니다.",
+      "category": "admin",
+      "statusType": "request",
+      "statusText": "건의·요청",
+      "contacts": [
+        {
+          "org": "울주군청 교통정책과",
+          "phone": "052-204-2523",
+          "label": "주정차 단속 문의"
+        }
+      ],
+      "image": "assets/records/cover-rec-2026-03-04.jpg",
+      "sourceLabel": "천상천 상인회 자료실",
+      "sourceNote": "상인회 보관 자료를 바탕으로 정리"
+    },
+    {
+      "id": "rec-2026-03-30",
+      "month": "record",
+      "vol": 0,
+      "no": 5,
+      "date": "2026-03-30",
+      "dateLabel": "2026.3.30",
+      "title": "천상천 골목형상점가 지정·상인회 정식 등록",
+      "points": [
+        "울주군 골목형상점가 지정 제2026-4호(2026.3.30)",
+        "구역면적 14,380.1㎡ · 점포수 145개",
+        "천상천 상인회 등록증 동시 교부"
+      ],
+      "summary": "울주군이 2026년 3월 30일 천상천 골목형상점가를 지정(제2026-4호)하고 천상천 상인회를 등록했습니다. 구역면적은 14,380.1㎡, 점포수는 145개입니다.",
+      "body": "울산광역시 울주군은 2026년 3월 30일 「울산광역시 울주군 골목형상점가 지정 및 활성화에 관한 조례」 제6조에 따라 천상천 골목형상점가를 지정했습니다(제2026-4호). 대표자는 한재호 상인회장이며, 소재지는 울산광역시 울주군 범서읍 천상리 578, 603~607, 646, 650번지 일원입니다.\n\n지정서에는 구역면적 14,380.1㎡, 점포수 145개로 기재됐습니다. 같은 날 울주군은 「전통시장 및 상점가 육성을 위한 특별법」에 따라 천상천 상인회 등록증도 교부했습니다. 상인회명은 '천상천 상인회', 사무소는 범서읍 평천길 95, 시장명은 '천상천 골목형상점가'입니다.\n\n이로써 천상천 상인회는 울주군이 인정하는 공식 상인조직이자 골목형상점가로 출범하게 됐습니다. 골목형상점가 지정은 온누리상품권 가맹과 각종 상권 활성화·시설 현대화 지원사업 신청의 기반이 됩니다.",
+      "category": "commerce",
+      "statusType": "done",
+      "statusText": "지정·등록 완료",
+      "contacts": [],
+      "image": "assets/records/cover-rec-2026-03-30.jpg",
+      "sourceLabel": "천상천 상인회 자료실",
+      "sourceNote": "상인회 보관 자료를 바탕으로 정리"
+    },
+    {
+      "id": "rec-2026-04-11",
+      "month": "record",
+      "vol": 0,
+      "no": 6,
+      "date": "2026-04-11",
+      "dateLabel": "2026.4.11",
+      "title": "2026년 지역상권 육성사업 공모 추진",
+      "points": [
+        "중소벤처기업부·소상공인시장진흥공단 '2026년 지역상권 육성(유망골목상권) 사업' 공모",
+        "국비 50%·지방비 50%, 최대 5억 원 규모",
+        "지자체+상인회+전문기획자 컨소시엄… 개별 점포 최대 1,000만 원 지원 계획"
+      ],
+      "summary": "천상천 상인회가 중소벤처기업부와 소상공인시장진흥공단의 2026년 지역상권 육성(유망골목상권) 사업 공모에 도전했습니다. 상권 브랜딩·환경 개선과 개별 점포 지원(최대 1,000만 원) 계획을 담았습니다.",
+      "body": "천상천 상인회는 2026년 4월 1일 중소벤처기업부 공고 제2026-199호로 게시된 「2026년 지역상권 육성 사업」 공모에 참여해 사업계획과 제안서를 마련했습니다. 이 사업은 국비 50%, 지방비 50%로 최대 5억 원 규모의 사업비를 투입해 상권 브랜드 개발, 마케팅, 인프라 개선 등을 지원합니다.\n\n상인회는 4월 11일 천상중앙길 상인회에 공동 참여와 협조를 요청하는 공문을 보내 상인 동의서 확보와 컨소시엄 구성에 나섰습니다. 제안서에는 '유망골목상권 중심 + 로컬테마 확장형', 지자체·상인회·전문기획자 컨소시엄을 추진 방식으로 담았습니다.\n\n주요 내용은 △천상천 상인회 공동 브랜딩(공식 명패·BI·디자인 가이드라인) △상권 입구 대형 현수막과 거리 배너 △상권 지도형 전단지와 업종별 추천 코스 △온누리상품권 사용 가능 스티커 △상권 안내판과 QR 기반 모바일 지도 △공동 마케팅·스탬프 투어 △상인 교육·컨설팅 △간판 정비와 야간 조명·포토존 등입니다.\n\n개별 상점 지원은 업체당 최대 1,000만 원 이내(자산성 사업은 자부담 10% 이상 권고)로, 간판 정비·외관 개선, 매대·진열 개선, 점포 환경 개선, 체험형 공간 조성 등이 지원 가능 항목입니다. 상인회는 4월 3일 울주군청 지역경제과와 천상이장단에도 홍보·활성화 협조 공문을 보냈습니다.",
+      "category": "commerce",
+      "statusType": "progress",
+      "statusText": "공모 추진",
+      "contacts": [],
+      "image": "assets/records/cover-rec-2026-04-11.jpg",
+      "sourceLabel": "천상천 상인회 자료실",
+      "sourceNote": "상인회 보관 자료를 바탕으로 정리"
+    },
+    {
+      "id": "rec-2026-04-03",
+      "month": "record",
+      "vol": 0,
+      "no": 7,
+      "date": "2026-04-03",
+      "dateLabel": "2026.4",
+      "title": "온누리상품권 가맹점 58개소… 지역 상권 사용 개시",
+      "points": [
+        "천상천 골목형상점가 온누리상품권 가맹점 58개소 명단 확정",
+        "온누리상품권 구매 시 7% 할인(상품권 구매 할인)",
+        "현수막·스티커·전단지·추석 인사 카드로 홍보"
+      ],
+      "summary": "골목형상점가 지정 이후 천상천 상권에서 온누리상품권 사용이 시작됐습니다. 온누리상품권 가맹점은 58개소가 참여했으며, 상인회는 현수막·스티커·전단지로 사용을 알렸습니다.",
+      "body": "천상천 골목형상점가가 2026년 3월 30일 지정되면서 천상천 상권에서도 온누리상품권을 사용할 수 있게 됐습니다. 상인회가 정리한 '천상 골목형상점가 온누리상품권 가맹점 목록'에는 총 58개소(중복 표기 1건을 제외한 57개 상호)가 이름을 올렸습니다.\n\n온누리상품권은 종이형·카드형·모바일형 모두 사용할 수 있으며, 상품권 구매 시 7% 할인 혜택이 적용됩니다(상품 할인이 아닌 상품권 구매 시 할인). 상인회는 '경축! 울주군 범서읍 천상리 천상천 골목형상점가 온누리상품권 사용 개시!' 현수막과 온누리상품권 가맹점 스티커를 제작해 가게마다 붙였습니다.\n\n또 추석을 앞두고는 상인회 캐릭터를 담은 추석 인사 카드를 제작해 주민과 회원에게 전했습니다. 온누리상품권 가맹점 신청 방법과 가맹점 플랫폼 사용법도 자료실에 정리해 두었습니다.",
+      "category": "commerce",
+      "statusType": "done",
+      "statusText": "가맹점 58개소",
+      "contacts": [
+        {
+          "org": "온누리상품권 콜센터",
+          "phone": "1357",
+          "label": "가맹 문의"
+        }
+      ],
+      "image": "assets/records/cover-rec-2026-04-03.jpg",
+      "sourceLabel": "천상천 상인회 자료실",
+      "sourceNote": "상인회 보관 자료를 바탕으로 정리"
+    },
+    {
+      "id": "rec-2026-05-16",
+      "month": "record",
+      "vol": 0,
+      "no": 8,
+      "date": "2026-05-16",
+      "dateLabel": "2026.5.16",
+      "title": "천상천 하부 안전펜스 정비, 이장단 협조 요청",
+      "points": [
+        "교차로 외 중간 개방구간 최소화·무단횡단 유도 환경 개선",
+        "어린이·노약자 중심 보행 안전 확보",
+        "천상리 각 마을 이장님께 동의서·구간정보 전달"
+      ],
+      "summary": "천상천 상인회가 2026년 5월 16일 천상천 하부 도로 안전펜스 정비를 위해 천상리 마을 이장단에 협조를 요청했습니다. 교차로 사이 중간 개방구간을 줄여 무단횡단 위험을 낮추자는 내용입니다.",
+      "body": "천상천 상인회는 2026년 5월 16일(문서번호 천20260516) 천상리 마을 행정간사를 경유해 각 마을 이장님께 '천상천 하부 보행자 안전펜스 정비 관련 주민 안전 협조 요청' 공문을 보냈습니다.\n\n공문에 따르면 천상천 하부 도로 인근 보행자 안전펜스 일부 구간이 이용 편의 중심으로 운영되면서 산책로 이용 주민과 어린이·청소년이 도로로 진입할 위험이 커졌고, 실제 사고로 이어지고 있습니다. 특히 교차로 사이 중간 개방 구간으로 보행자가 차량 통행 도로에 갑자기 진입하는 사례가 반복됐습니다.\n\n상인회는 △교차로 진출입부 외 중간 개방구간 최소화 △불필요한 무단횡단 유도 환경 개선 △어린이·노약자 중심 보행 안전 확보를 건의했습니다. 각 교차로 사이 중간 지점에 제한적 통로 1개소만 운영하고 나머지 과도한 개방 구간을 재정비하는 데 이장님들의 동의를 구했습니다.\n\n향후 추진 경과와 이장단 참여 여부, 행정기관 검토 결과는 주민들과 투명하게 공유하겠다고 밝혔습니다.",
+      "category": "pedestrian",
+      "statusType": "request",
+      "statusText": "협조 요청",
+      "contacts": [],
+      "image": "assets/records/cover-rec-2026-05-16.jpg",
+      "sourceLabel": "천상천 상인회 자료실",
+      "sourceNote": "상인회 보관 자료를 바탕으로 정리"
+    },
+    {
+      "id": "rec-2026-08-11",
+      "month": "record",
+      "vol": 0,
+      "no": 9,
+      "date": "2026-08-11",
+      "dateLabel": "2026.8.11",
+      "title": "청소년 주류 제공 유도·악의적 신고 예방 안내",
+      "points": [
+        "신분증 확인을 어렵게 만든 뒤 신고·행정처분을 빌미로 압박하는 사례 발생",
+        "주류 주문 시 신분증 확인, 이상 상황 시 112 신고·관리자 보고",
+        "업소 근무자용 안전수칙 8개 조항 배포·탄원서 서명 협조"
+      ],
+      "summary": "천상천 상인회가 청소년 주류 제공을 유도한 뒤 악의적으로 신고하는 사례에 대응해 업소 근무자용 안전수칙을 배포하고, 회원 업소 대상 탄원서 서명에 나섰습니다.",
+      "body": "2026년 8월 11일 천상천 상인회 사무국은 회원 대표님들께 '[긴급공지] 미성년자 음주신고 피해 관련' 안내를 보냈습니다. 최근 범서읍 천상 일대 상가에서 청소년·미성년자 일행이 주류를 요구하거나 신분증 확인을 어렵게 만든 뒤, 업소를 신고해 영업정지 등 피해를 입히는 사례가 발생했다는 내용입니다.\n\n상인회는 대표님 필수 대처 행동으로 △신분증(주민등록증·운전면허증·여권 등)의 하단·사진·유효기간과 모바일 신분증의 정상 작동 여부 확인 △의심 손님 발생 시 신속한 대처와 신분증 제시 거부·일행 등으로 인한 돌발 상황 발생 시 112 신고를 안내했습니다.\n\n또한 업소 근무자용 '청소년 주류 제공 유도 및 악의적 신고 예방 안전수칙'을 배포했습니다. 주요 내용은 △주류 주문 시 외모와 관계없이 반드시 신분증 확인 △일행 전체의 상황을 주의 깊게 살피고 의심 시 주류 제공 중단·관리자 보고 △CCTV·주문내역·영수증 등 현장 기록 보존 △'신고하지 않는 대가' 등 금품 요구는 개인적으로 해결하지 않기 △손님과 몸싸움 금지 등입니다.\n\n8월 25일에는 추가 공지로 탄원서 서명 협조 안내가 나갔습니다. 임원진과 해당 피해 상가가 8월 26일부터 회원 업소를 직접 방문해 서명을 받고, 서명 인적사항은 관계기관 제출 외에는 비밀로 보장한다고 밝혔습니다. 상인회는 유사 피해가 반복되지 않도록 지속적으로 주시하겠다고 전했습니다.",
+      "category": "admin",
+      "statusType": "info",
+      "statusText": "예방 안내",
+      "contacts": [],
+      "image": "assets/records/cover-rec-2026-08-11.jpg",
+      "sourceLabel": "천상천 상인회 자료실",
+      "sourceNote": "상인회 보관 자료를 바탕으로 정리"
+    },
+    {
+      "id": "rec-2026-08-19",
+      "month": "record",
+      "vol": 0,
+      "no": 10,
+      "date": "2026-08-19",
+      "dateLabel": "2026.8.19",
+      "title": "긴급총회, 온누리 신규 가맹 업체 10곳 회원 승인",
+      "points": [
+        "온누리상품권 신규 가맹 신청 업체 10곳의 상인회 회원 가입 안건",
+        "재적 84명 중 56명 투표, 찬성 56·반대 0(비회원 5명 제외 유효 찬성 51명)",
+        "재적 과반(42명) 이상 찬성으로 가결"
+      ],
+      "summary": "천상천 상인회가 2026년 8월 19일 긴급총회를 열고 온누리상품권 신규 가맹을 신청한 업체 10곳의 상인회 회원 가입을 승인했습니다. 재적 84명 중 56명이 투표해 유효 찬성 51명으로 가결됐습니다.",
+      "body": "천상천 상인회는 2026년 8월 19일 온누리상품권 신규 가맹점 신청 업체의 회원 가입 여부를 결정하기 위한 긴급총회와 전체 회원 투표를 진행했습니다. 앞서 임원진 대상 의견 수렴에서 재적인원 8명 중 7명 찬성으로 가결됐지만, 임원진만의 결정으로 확정하지 않고 전체 회원의 의견을 다시 확인하는 절차였습니다.\n\n투표 대상은 온누리상품권 가맹점 신청을 요청한 신규 업체 10곳(컷트클럽, 네일박스, 언니네반찬, 천상리갈비탕, 온스터디 독서실, 탐라 돼지국밥, 황토대중 사우나, 천상열쇠, 회수 반찬야채, 천상 휴대폰가게)의 상인회 회원 가입 승인 여부였습니다.\n\n투표 결과 재적회원 84명 중 56명이 참여해 찬성 56명, 반대 0명으로 집계됐습니다. 이 중 천상천 골목형상점가 비회원 5명은 의결 정족수에서 제외해 최종 유효 찬성 51명으로 확인됐고, 정관에 따른 과반수(42명) 이상 찬성으로 가결됐습니다.\n\n이에 따라 향후 천상천 상인회 가입을 희망하는 상가는 상인회에 출석해 가입 절차를 진행할 수 있게 됐습니다. 상인회는 의결 결과와 후속 조치를 관할 지방자치단체에 보고할 예정이라고 밝혔습니다.",
+      "category": "commerce",
+      "statusType": "done",
+      "statusText": "회원 가입 승인",
+      "contacts": [],
+      "image": "assets/records/cover-rec-2026-08-19.jpg",
+      "sourceLabel": "천상천 상인회 자료실",
+      "sourceNote": "상인회 보관 자료를 바탕으로 정리"
+    },
+    {
+      "id": "rec-2026-08-26",
+      "month": "record",
+      "vol": 0,
+      "no": 11,
+      "date": "2026-08-26",
+      "dateLabel": "2026.8.26",
+      "title": "상가 밀집지역 생활폐기물 신고·분리배출 안내",
+      "points": [
+        "상가 밀집지역 생활폐기물 무단투기·혼합배출 신고",
+        "현장 확인 후 종량제봉투 사용·재활용품 분리배출 요령 안내",
+        "생활폐기물 배출 안내 현수막 게시 요청"
+      ],
+      "summary": "천상천 상인회가 상가 밀집지역 생활폐기물 무단투기·혼합배출 문제를 국민신문고에 신고해 현장 확인과 함께 종량제봉투 사용, 재활용품 분리배출 안내를 요청했습니다.",
+      "body": "천상천 상인회는 2026년 8월 26일 상가 밀집지역의 생활폐기물 무단투기와 혼합배출 문제를 국민신문고에 신고하고 현장 확인을 요청했습니다. 신고 내용에는 상가 밀집지역에 버려진 폐기물 사진과 현장 위치가 첨부됐습니다.\n\n현장 확인 결과 담당 부서는 해당 폐기물 배출자에게 종량제봉투 사용과 혼합배출 금지에 대해 안내하고 과태료 부과 등을 설명했으며, 재활용품 배출 요령에 대해서도 안내문을 부착한 것으로 확인됐습니다. 또한 상인회는 아파트 놀이터 앞 생활폐기물 배출 안내 현수막 게시를 요청했습니다.\n\n상인회는 그동안 '깨끗한 거리, 무단투기 금지', '계단 아래 쓰레기 금지', '소변금지', '금연구역', '모두의 건강을 위한 금연 약속' 등 환경 캠페인 포스터를 제작해 상가 곳곳에 붙여 왔습니다. 이번 신고를 계기로 재활용품 분리배출 안내문도 함께 배포했습니다.",
+      "category": "environment",
+      "statusType": "done",
+      "statusText": "현장 안내 완료",
+      "contacts": [],
+      "image": "assets/records/cover-rec-2026-08-26.jpg",
+      "sourceLabel": "천상천 상인회 자료실",
+      "sourceNote": "상인회 보관 자료를 바탕으로 정리"
     }
   ],
   "plans": [
@@ -1271,5 +1537,614 @@ window.CSC_DATA = {
       "articleId": "2026-12-4"
     }
   ],
-  "videos": []
+  "videos": [],
+  "milestones": [
+    {
+      "date": "2026-02-19",
+      "dateLabel": "2026.2.19~21",
+      "tag": "창립",
+      "title": "온라인 창립총회",
+      "desc": "회원 63명 참여, 상인회 등록·정관(3無)·임원 선출 등 5개 안건 가결",
+      "articleId": "rec-2026-02-19"
+    },
+    {
+      "date": "2026-02-20",
+      "dateLabel": "2026.2.20",
+      "tag": "보행",
+      "title": "어린이보호구역 확대 의견서",
+      "desc": "천상초 어린이보호구역 확대에 동의, 주차 대책·상시 단속 병행 건의",
+      "articleId": "rec-2026-02-20"
+    },
+    {
+      "date": "2026-02-21",
+      "dateLabel": "2026.2.21",
+      "tag": "조직",
+      "title": "제1기 임원진 임명",
+      "desc": "회장 한재호(화이트세탁소) 등 제1기 임원진 7명 임명장 수여",
+      "articleId": "rec-2026-02-21"
+    },
+    {
+      "date": "2026-03-04",
+      "dateLabel": "2026.2.24~3.4",
+      "tag": "행정",
+      "title": "주정차 단속 의견 투표·건의",
+      "desc": "회원 73.4% 참여, 2안(20시 종료·20분 유예) 선정 후 군청·경찰서에 건의",
+      "articleId": "rec-2026-03-04"
+    },
+    {
+      "date": "2026-03-30",
+      "dateLabel": "2026.3.30",
+      "tag": "지정",
+      "title": "골목형상점가 지정·상인회 등록",
+      "desc": "울주군 제2026-4호 · 구역면적 14,380.1㎡ · 점포수 145개",
+      "articleId": "rec-2026-03-30"
+    },
+    {
+      "date": "2026-04-03",
+      "dateLabel": "2026.4",
+      "tag": "가맹",
+      "title": "온누리상품권 사용 개시",
+      "desc": "가맹점 58개소 참여, 상품권 구매 시 7% 할인",
+      "articleId": "rec-2026-04-03"
+    },
+    {
+      "date": "2026-04-11",
+      "dateLabel": "2026.4.11",
+      "tag": "사업",
+      "title": "지역상권 육성사업 공모 추진",
+      "desc": "유망골목상권 사업 공모, 최대 5억 원 규모 제안서 마련",
+      "articleId": "rec-2026-04-11"
+    },
+    {
+      "date": "2026-05-16",
+      "dateLabel": "2026.5.16",
+      "tag": "보행",
+      "title": "하부 안전펜스 정비 협조 요청",
+      "desc": "중간 개방구간 최소화·무단횡단 예방, 이장단 동의 요청",
+      "articleId": "rec-2026-05-16"
+    },
+    {
+      "date": "2026-08-11",
+      "dateLabel": "2026.8.11",
+      "tag": "예방",
+      "title": "청소년 주류 악의적 신고 예방",
+      "desc": "업소 근무자 안전수칙 배포, 탄원서 서명 협조",
+      "articleId": "rec-2026-08-11"
+    },
+    {
+      "date": "2026-08-19",
+      "dateLabel": "2026.8.19",
+      "tag": "총회",
+      "title": "긴급총회 신규 회원 승인",
+      "desc": "온누리 신규 가맹 신청 업체 10곳 회원 가입 가결",
+      "articleId": "rec-2026-08-19"
+    },
+    {
+      "date": "2026-08-26",
+      "dateLabel": "2026.8.26",
+      "tag": "환경",
+      "title": "생활폐기물 신고·분리배출 안내",
+      "desc": "무단투기·혼합배출 현장 확인, 재활용품 분리배출 안내",
+      "articleId": "rec-2026-08-26"
+    }
+  ],
+  "resources": [
+    {
+      "id": "designation-2026",
+      "group": "official",
+      "kind": "pdf",
+      "title": "골목형상점가 지정서 · 상인회 등록증",
+      "desc": "울주군이 2026년 3월 30일 교부한 골목형상점가 지정서(제2026-4호)와 천상천 상인회 등록증입니다. 구역면적 14,380.1㎡, 점포수 145개.",
+      "dateLabel": "2026.3.30",
+      "file": "assets/docs/designation-2026.pdf",
+      "thumb": "assets/records/doc-designation-2026.jpg",
+      "meta": "PDF · 2쪽 · 461KB"
+    },
+    {
+      "id": "chatroom-rules",
+      "group": "official",
+      "kind": "pdf",
+      "title": "천상천 상인회 단톡방 운영원칙",
+      "desc": "회원 간 소통과 정보 공유, 운영시간(오전 9시~오후 9시), 회원 참여와 공동체 협력 등 단톡방 운영 규칙입니다.",
+      "dateLabel": "운영 규칙",
+      "file": "assets/docs/chatroom-rules.pdf",
+      "thumb": "assets/records/doc-chatroom-rules.jpg",
+      "meta": "PDF · 3쪽 · 588KB"
+    },
+    {
+      "id": "membership-form",
+      "group": "official",
+      "kind": "pdf",
+      "title": "천상천 상인회 입회 신청서",
+      "desc": "신규 가입 희망 점포가 작성하는 입회 신청서 서식입니다. PDF로 출력하거나 HWPX 파일을 내려받아 작성할 수 있습니다.",
+      "dateLabel": "서식",
+      "file": "assets/docs/membership-form.pdf",
+      "thumb": "assets/records/doc-membership-form.jpg",
+      "meta": "PDF · 1쪽 · 22KB",
+      "downloads": [
+        {
+          "label": "HWPX 작성용 파일",
+          "href": "assets/docs/membership-form.hwpx"
+        }
+      ]
+    },
+    {
+      "id": "traffic-letter-2026-02-03",
+      "group": "official",
+      "kind": "pdf",
+      "title": "어린이보호구역 주민설명회 공문",
+      "desc": "울주군이 2026년 2월 3일 천상초등학교 어린이보호구역 확대 지정 관련 주민설명회를 안내한 공문입니다.",
+      "dateLabel": "2026.2.3",
+      "file": "assets/docs/traffic-letter-2026-02-03.pdf",
+      "thumb": "assets/records/doc-traffic-letter-2026-02-03.jpg",
+      "meta": "PDF · 1쪽 · 44KB"
+    },
+    {
+      "id": "safety-fence-letter-2026-05-16",
+      "group": "official",
+      "kind": "pdf",
+      "title": "안전펜스 정비 협조 공문",
+      "desc": "천상천 하부 보행자 안전펜스 정비와 무단횡단 방지를 위해 천상리 이장단에 보낸 협조 요청 문서입니다.",
+      "dateLabel": "2026.5.16",
+      "file": "assets/docs/safety-fence-letter-2026-05-16.pdf",
+      "thumb": "assets/records/doc-safety-fence-letter-2026-05-16.jpg",
+      "meta": "PDF · 3쪽 · 1.3MB"
+    },
+    {
+      "id": "parking-request-letter-2026-03-04",
+      "group": "official",
+      "kind": "pdf",
+      "title": "주정차 단속 원상복구·유예 연장 건의문",
+      "desc": "천상중앙길 주정차 단속 종료 시각 22시→20시 원복과 유예 10분→20분 확대를 울주군·경찰서에 건의한 공문입니다.",
+      "dateLabel": "2026.3.4",
+      "file": "assets/docs/parking-request-letter-2026-03-04.pdf",
+      "thumb": "assets/records/doc-parking-request-letter-2026-03-04.jpg",
+      "meta": "PDF · 1쪽 · 79KB"
+    },
+    {
+      "id": "youth-alcohol-safety-rules",
+      "group": "official",
+      "kind": "pdf",
+      "title": "청소년 주류 제공 유도·악의적 신고 예방 안전수칙",
+      "desc": "주류 주문 시 신분증 확인, 의심 상황 시 주류 제공 중단, 현장 기록 보존 등 업소 근무자용 8개 수칙입니다.",
+      "dateLabel": "2026.8",
+      "file": "assets/docs/youth-alcohol-safety-rules.pdf",
+      "thumb": "assets/records/doc-youth-alcohol-safety-rules.jpg",
+      "meta": "PDF · 2쪽 · 273KB"
+    },
+    {
+      "id": "district-benefits",
+      "group": "support",
+      "kind": "pdf",
+      "title": "골목형상점가·온누리상품권 혜택 안내",
+      "desc": "골목형상점가 지정 효과와 가맹점·소비자 혜택, 온누리상품권 가맹 조건을 정리한 안내문입니다.",
+      "dateLabel": "안내",
+      "file": "assets/docs/district-benefits.pdf",
+      "thumb": "assets/records/doc-district-benefits.jpg",
+      "meta": "PDF · 2쪽 · 150KB"
+    },
+    {
+      "id": "district-support-2026-notice",
+      "group": "support",
+      "kind": "pdf",
+      "title": "2026년 지역상권 육성 사업 모집공고",
+      "desc": "중소벤처기업부 공고 제2026-199호(2026.4.1). 2026년 지역상권 육성 사업의 모집 유형·지원 내용·신청 방법을 담은 공고문입니다.",
+      "dateLabel": "2026.4.1",
+      "file": "assets/docs/district-support-2026-notice.pdf",
+      "thumb": "assets/records/doc-district-support-2026-notice.jpg",
+      "meta": "PDF · 7쪽 · 522KB"
+    },
+    {
+      "id": "district-support-2026-guide",
+      "group": "support",
+      "kind": "pdf",
+      "title": "지역상권 육성 사업 신청서 작성요령",
+      "desc": "유망골목상권 사업신청서와 사업운영계획서 작성 방법, 제출 서류에 대한 안내입니다.",
+      "dateLabel": "2026",
+      "file": "assets/docs/district-support-2026-guide.pdf",
+      "thumb": "assets/records/doc-district-support-2026-guide.jpg",
+      "meta": "PDF · 44쪽 · 930KB"
+    },
+    {
+      "id": "district-support-items",
+      "group": "support",
+      "kind": "pdf",
+      "title": "개별 상점 지원가능 항목과 금액",
+      "desc": "업체당 최대 1,000만 원(자부담 10% 권고) 등 개별 점포 지원 가능 항목과 회의비·전문가 수당 등 운영비 기준을 정리했습니다.",
+      "dateLabel": "2026",
+      "file": "assets/docs/district-support-items.pdf",
+      "thumb": "assets/records/doc-district-support-items.jpg",
+      "meta": "PDF · 1쪽 · 50KB"
+    },
+    {
+      "id": "district-support-proposal",
+      "group": "support",
+      "kind": "image",
+      "title": "천상천 상인회 지역상권육성사업 지원 제안서",
+      "desc": "유망골목상권 중심+로컬테마 확장형, 공동 브랜딩·안내지도·온라인 홍보·공동 마케팅 등 지원 요청 내용을 한눈에 정리한 제안서입니다.",
+      "dateLabel": "2026.4",
+      "file": "assets/records/proposal-2026.jpg",
+      "thumb": "assets/records/proposal-2026.jpg",
+      "meta": "이미지 · 294KB"
+    },
+    {
+      "id": "sme-support-plan-2026",
+      "group": "support",
+      "kind": "pdf",
+      "title": "2026년 소상공인 경영환경개선·디지털기기 지원 계획",
+      "desc": "울주군의 2026년 소상공인 경영환경개선 및 디지털기기 지원, 사무위탁 계획 문서입니다.",
+      "dateLabel": "2026.1.16",
+      "file": "assets/docs/sme-support-plan-2026.pdf",
+      "thumb": "assets/records/doc-sme-support-plan-2026.jpg",
+      "meta": "PDF · 12쪽 · 658KB"
+    },
+    {
+      "id": "sme-certificate-guide",
+      "group": "support",
+      "kind": "pdf",
+      "title": "중소기업(소상공인) 확인서 발급절차 안내",
+      "desc": "소상공인 확인서 온라인 발급 절차와 기준을 안내하는 문서입니다.",
+      "dateLabel": "2025.3",
+      "file": "assets/docs/sme-certificate-guide.pdf",
+      "thumb": "assets/records/doc-sme-certificate-guide.jpg",
+      "meta": "PDF · 38쪽 · 1.0MB"
+    },
+    {
+      "id": "onnuri-apply-guide",
+      "group": "support",
+      "kind": "pdf",
+      "title": "온누리상품권 개별가맹점 등록 신청 안내·서식",
+      "desc": "온누리상품권 개별가맹점 등록에 필요한 제출 서류와 신청 방법, 신청서 서식입니다.",
+      "dateLabel": "2024.11",
+      "file": "assets/docs/onnuri-member-guide.pdf",
+      "thumb": "assets/records/doc-onnuri-member-guide.jpg",
+      "meta": "PDF · 5쪽 · 233KB"
+    },
+    {
+      "id": "onnuri-platform-manual",
+      "group": "support",
+      "kind": "pdf",
+      "title": "온누리상품권 가맹점 플랫폼 사용자 매뉴얼",
+      "desc": "소상공인시장진흥공단이 제공하는 온누리상품권 가맹점 플랫폼 사용 방법 안내서(버전 1.1, 2026.3.26)입니다.",
+      "dateLabel": "2026.3.26",
+      "file": "assets/docs/onnuri-platform-manual.pdf",
+      "thumb": "assets/records/doc-onnuri-platform-manual.jpg",
+      "meta": "PDF · 104쪽 · 5.4MB"
+    },
+    {
+      "id": "onnuri-new-member-guide",
+      "group": "support",
+      "kind": "image",
+      "title": "온누리상품권 신규가맹 신청 한눈에 보기",
+      "desc": "온누리상품권 가맹점 신청 절차를 한 장으로 정리한 안내 이미지입니다.",
+      "dateLabel": "안내",
+      "file": "assets/records/guide-onnuri-new.jpg",
+      "thumb": "assets/records/guide-onnuri-new.jpg",
+      "meta": "이미지 · 196KB"
+    },
+    {
+      "id": "onnuri-merchants-58",
+      "group": "support",
+      "kind": "pdf",
+      "title": "온누리상품권 가맹점 목록 (58개소)",
+      "desc": "천상 골목형상점가 온누리상품권 가맹점 58개소 명단입니다.",
+      "dateLabel": "목록",
+      "file": "assets/docs/onnuri-merchants-58.pdf",
+      "thumb": "assets/records/doc-onnuri-merchants-58.jpg",
+      "meta": "PDF · 1쪽 · 56KB"
+    },
+    {
+      "id": "banner-onnuri",
+      "group": "campaign",
+      "kind": "image",
+      "title": "온누리상품권 사용 개시 현수막",
+      "desc": "거리 게시용 현수막 시안입니다. QR을 넣지 않은 배포용 버전입니다.",
+      "dateLabel": "2026",
+      "file": "assets/records/banner-onnuri.jpg",
+      "thumb": "assets/records/banner-onnuri.jpg",
+      "meta": "이미지 · 159KB"
+    },
+    {
+      "id": "onnuri-sticker",
+      "group": "campaign",
+      "kind": "image",
+      "title": "온누리상품권 가맹점 스티커",
+      "desc": "가게 출입구에 붙이는 온누리상품권 사용 가능 스티커입니다.",
+      "dateLabel": "홍보물",
+      "file": "assets/records/poster-onnuri-sticker.jpg",
+      "thumb": "assets/records/poster-onnuri-sticker.jpg",
+      "meta": "이미지 · 47KB"
+    },
+    {
+      "id": "poster-clean-street",
+      "group": "campaign",
+      "kind": "image",
+      "title": "깨끗한 거리, 무단투기 금지",
+      "desc": "상가 주변 무단투기 예방 캠페인 포스터입니다.",
+      "dateLabel": "환경 캠페인",
+      "file": "assets/records/poster-clean-street.jpg",
+      "thumb": "assets/records/poster-clean-street.jpg",
+      "meta": "이미지 · 153KB"
+    },
+    {
+      "id": "poster-stairs-trash",
+      "group": "campaign",
+      "kind": "image",
+      "title": "계단 아래 쓰레기 금지 포스터",
+      "desc": "공용 계단과 주변에 쓰레기를 버리지 않도록 안내하는 포스터입니다.",
+      "dateLabel": "환경 캠페인",
+      "file": "assets/records/poster-stairs-trash.jpg",
+      "thumb": "assets/records/poster-stairs-trash.jpg",
+      "meta": "이미지 · 227KB"
+    },
+    {
+      "id": "poster-trash-notice",
+      "group": "campaign",
+      "kind": "image",
+      "title": "쓰레기 방지 홍보문",
+      "desc": "상가 주변 쓰레기 배출 예방을 안내하는 홍보문입니다.",
+      "dateLabel": "환경 캠페인",
+      "file": "assets/records/poster-trash-notice.jpg",
+      "thumb": "assets/records/poster-trash-notice.jpg",
+      "meta": "이미지 · 132KB"
+    },
+    {
+      "id": "poster-no-pee",
+      "group": "campaign",
+      "kind": "image",
+      "title": "소변금지 안내 포스터",
+      "desc": "공용 공간에서의 소변 금지를 부탁하는 안내 포스터입니다.",
+      "dateLabel": "환경 캠페인",
+      "file": "assets/records/poster-no-pee.jpg",
+      "thumb": "assets/records/poster-no-pee.jpg",
+      "meta": "이미지 · 198KB"
+    },
+    {
+      "id": "poster-no-smoking-zone",
+      "group": "campaign",
+      "kind": "image",
+      "title": "금연구역 포스터",
+      "desc": "상가 주변 금연구역을 알리는 포스터입니다.",
+      "dateLabel": "환경 캠페인",
+      "file": "assets/records/poster-no-smoking-zone.jpg",
+      "thumb": "assets/records/poster-no-smoking-zone.jpg",
+      "meta": "이미지 · 240KB"
+    },
+    {
+      "id": "poster-smoke-free-promise",
+      "group": "campaign",
+      "kind": "image",
+      "title": "모두의 건강을 위한 금연 약속",
+      "desc": "상인회 캐릭터와 함께하는 금연 캠페인 포스터입니다.",
+      "dateLabel": "환경 캠페인",
+      "file": "assets/records/poster-smoke-free-promise.jpg",
+      "thumb": "assets/records/poster-smoke-free-promise.jpg",
+      "meta": "이미지 · 137KB"
+    },
+    {
+      "id": "poster-youth-no-alcohol",
+      "group": "campaign",
+      "kind": "image",
+      "title": "청소년 주류판매 금지 안내문",
+      "desc": "청소년 주류 제공 유도 행위 예방과 업주·직원 신분증 확인 안내문입니다.",
+      "dateLabel": "예방 안내",
+      "file": "assets/records/poster-youth-no-alcohol.jpg",
+      "thumb": "assets/records/poster-youth-no-alcohol.jpg",
+      "meta": "이미지 · 131KB"
+    },
+    {
+      "id": "guide-recycling",
+      "group": "campaign",
+      "kind": "image",
+      "title": "재활용품 분리배출 안내",
+      "desc": "재활용품 배출 요령을 안내하는 홍보물입니다.",
+      "dateLabel": "환경 캠페인",
+      "file": "assets/records/guide-recycling.jpg",
+      "thumb": "assets/records/guide-recycling.jpg",
+      "meta": "이미지 · 73KB"
+    },
+    {
+      "id": "poster-bill-exchanger",
+      "group": "campaign",
+      "kind": "image",
+      "title": "무인 매장 지폐교환기 이용 자제 협조 포스터",
+      "desc": "무인 매장 교환기를 상습적으로 이용하는 행위를 자제해 달라는 협조 포스터입니다.",
+      "dateLabel": "협조 안내",
+      "file": "assets/records/poster-bill-exchanger.jpg",
+      "thumb": "assets/records/poster-bill-exchanger.jpg",
+      "meta": "이미지 · 180KB"
+    },
+    {
+      "id": "bill-exchanger-notice",
+      "group": "campaign",
+      "kind": "pdf",
+      "title": "지폐교환기 이용 자제 협조 안내문",
+      "desc": "무인 매장(뽑기방 등) 지폐교환기의 잔돈 대량 교환을 자제해 달라는 상인회 안내문입니다.",
+      "dateLabel": "협조 안내",
+      "file": "assets/docs/bill-exchanger-notice.pdf",
+      "thumb": "assets/records/doc-bill-exchanger-notice.jpg",
+      "meta": "PDF · 1쪽 · 356KB"
+    },
+    {
+      "id": "report-trash-site",
+      "group": "campaign",
+      "kind": "image",
+      "title": "생활폐기물 신고 현장 확인",
+      "desc": "국민신문고 생활폐기물 신고 후 현장 확인 결과 자료입니다.",
+      "dateLabel": "2026.8.26",
+      "file": "assets/records/report-trash-site.jpg",
+      "thumb": "assets/records/report-trash-site.jpg",
+      "meta": "이미지 · 89KB"
+    },
+    {
+      "id": "map-tour",
+      "group": "brand",
+      "kind": "image",
+      "title": "천상천 관광형 상권 안내지도",
+      "desc": "천상천 상권의 주요 점포와 산책로·천상공원·문화시설 등을 담은 관광형 안내지도입니다.",
+      "dateLabel": "상권 안내",
+      "file": "assets/records/map-tour.jpg",
+      "thumb": "assets/records/map-tour.jpg",
+      "meta": "이미지 · 332KB"
+    },
+    {
+      "id": "characters",
+      "group": "brand",
+      "kind": "image",
+      "title": "천상천 상인회 캐릭터 3종 (천상이·천랑이·천소리)",
+      "desc": "천상천 상인회 공식 캐릭터 삼총사입니다. 천상이(구름), 천랑이(호랑이), 천소리(새)가 상인회와 상권의 메시지를 전합니다.",
+      "dateLabel": "캐릭터",
+      "file": "assets/records/characters.jpg",
+      "thumb": "assets/records/characters.jpg",
+      "meta": "이미지 · 200KB"
+    },
+    {
+      "id": "character-cheoni",
+      "group": "brand",
+      "kind": "image",
+      "title": "대표 캐릭터 '천이'",
+      "desc": "골목형상점가·온누리상품권 홍보에 쓰이는 천이 캐릭터입니다.",
+      "dateLabel": "캐릭터",
+      "file": "assets/records/character-cheoni.jpg",
+      "thumb": "assets/records/character-cheoni.jpg",
+      "meta": "이미지 · 86KB"
+    },
+    {
+      "id": "character-cheonsangi",
+      "group": "brand",
+      "kind": "image",
+      "title": "대표 캐릭터 '천상이'",
+      "desc": "천상천 상인회 마스코트 천상이입니다.",
+      "dateLabel": "캐릭터",
+      "file": "assets/records/character-cheonsangi.jpg",
+      "thumb": "assets/records/character-cheonsangi.jpg",
+      "meta": "이미지 · 21KB"
+    },
+    {
+      "id": "logo",
+      "group": "brand",
+      "kind": "image",
+      "title": "천상천 상인회 로고",
+      "desc": "천상천 상인회 공식 로고(엠블럼)입니다.",
+      "dateLabel": "브랜드",
+      "file": "assets/records/logo.jpg",
+      "thumb": "assets/records/logo.jpg",
+      "meta": "이미지 · 55KB"
+    },
+    {
+      "id": "office-sign",
+      "group": "brand",
+      "kind": "image",
+      "title": "천상천 상인회 사무국 명판",
+      "desc": "평천길 95 사무국에 게시하는 명판 시안입니다.",
+      "dateLabel": "브랜드",
+      "file": "assets/records/office-sign.jpg",
+      "thumb": "assets/records/office-sign.jpg",
+      "meta": "이미지 · 104KB"
+    },
+    {
+      "id": "chuseok-2026",
+      "group": "brand",
+      "kind": "image",
+      "title": "2026 추석 인사 카드",
+      "desc": "천상천 상인회 캐릭터와 함께 전하는 추석 인사 카드입니다.",
+      "dateLabel": "2026.9",
+      "file": "assets/records/chuseok-2026.jpg",
+      "thumb": "assets/records/chuseok-2026.jpg",
+      "meta": "이미지 · 289KB"
+    }
+  ],
+  "resourceGroups": [
+    {
+      "id": "all",
+      "label": "전체",
+      "color": "#0c2a5a"
+    },
+    {
+      "id": "official",
+      "label": "공식 문서·서식",
+      "color": "#1d4ed8"
+    },
+    {
+      "id": "support",
+      "label": "사업·지원 안내",
+      "color": "#c2410c"
+    },
+    {
+      "id": "campaign",
+      "label": "홍보·캠페인",
+      "color": "#15803d"
+    },
+    {
+      "id": "brand",
+      "label": "상권·브랜드·지도",
+      "color": "#6d28d9"
+    }
+  ],
+  "merchants": {
+    "title": "천상천 골목형상점가 온누리상품권 가맹점",
+    "countLabel": "58개소",
+    "displayCount": 57,
+    "note": "상인회 가맹점 목록(총 58개소 표기)에서 중복 표기 1건을 정리해 57개 상호로 표시했습니다. 가맹 여부는 달라질 수 있습니다.",
+    "listPdf": "assets/docs/onnuri-merchants-58.pdf",
+    "items": [
+      "콩",
+      "명천우아돈",
+      "하모니스토어",
+      "조선의옛날통닭",
+      "에이레네",
+      "김삿갓",
+      "필헤어",
+      "미센스",
+      "성우과일",
+      "굿모닝 휘트니스",
+      "줌헤어",
+      "까만눈안경원",
+      "통큰치킨포차",
+      "종근당약국",
+      "60계치킨 범서점",
+      "빠리바게뜨",
+      "핑크나라",
+      "이두부야",
+      "앤헤어갤러리",
+      "좋은사람들아울렛 울산천상점",
+      "리히트필라테스",
+      "골드링",
+      "대구반야월막창",
+      "곰돌이포토",
+      "화이트세탁소",
+      "마임울산천상지사",
+      "바우커피",
+      "천상명동칼국수",
+      "신불떡볶이 천상점",
+      "개화정육점",
+      "신정동 원조 한방족발",
+      "영배의식탁",
+      "여장부 한우식육점",
+      "고향포차",
+      "올리브패브릭",
+      "교촌치킨 천상점",
+      "천상텔레콤",
+      "옵트안경",
+      "텐퍼센트(천상점)",
+      "원앤온리",
+      "죽이야기 천상점",
+      "주노온누리약국",
+      "역전할머니 맥주 천상점",
+      "준헤어",
+      "우치과의",
+      "비비큐(BBQ)치킨",
+      "본죽비빔밥 울산천상점",
+      "피자마루",
+      "오븐에꾸운닭",
+      "김복남맥주 울산천상점",
+      "세종한의원",
+      "이니스프리 천상점",
+      "세컨핏안경원",
+      "한아름",
+      "봉구스밥버거 천상점",
+      "락선재한의원",
+      "천상낙원떡집"
+    ]
+  }
 };
