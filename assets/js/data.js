@@ -1826,12 +1826,12 @@ window.CSC_DATA = {
       "id": "onnuri-merchants-58",
       "group": "support",
       "kind": "pdf",
-      "title": "온누리상품권 가맹점 목록 (58개소)",
-      "desc": "천상 골목형상점가 온누리상품권 가맹점 58개소 명단입니다.",
+      "title": "온누리상품권 가맹점 목록 (57개소)",
+      "desc": "천상천 골목형상점가 온누리상품권 가맹점 57개소(천상천 55 · 인접 천상중앙길 2) 명단입니다.",
       "dateLabel": "목록",
-      "file": "assets/docs/onnuri-merchants-58.pdf",
-      "thumb": "assets/records/doc-onnuri-merchants-58.jpg",
-      "meta": "PDF · 1쪽 · 56KB"
+      "file": "assets/docs/onnuri-merchants-58.pdf?v=20261230d",
+      "thumb": "assets/records/doc-onnuri-merchants-58.jpg?v=20261230d",
+      "meta": "PDF · 1쪽 · 98KB"
     },
     {
       "id": "banner-onnuri",
@@ -2087,7 +2087,7 @@ window.CSC_DATA = {
     "displayCount": 57,
     "note": "소상공인시장진흥공단 공공데이터(2026-12-14 기준)로는 천상천 골목형상점가 55개소와 인접한 천상중앙길 골목형상점가 2개소(봉구스밥버거 천상점·천상낙원떡집)로 나뉩니다. 상인회 가맹점 목록(총 58개소 표기)에서 중복 표기 1건을 정리해 57개 상호로 표시했습니다. 가맹 여부는 달라질 수 있습니다.",
     "adjacent": { "label": "천상중앙길", "names": ["봉구스밥버거 천상점", "천상낙원떡집"] },
-    "listPdf": "assets/docs/onnuri-merchants-58.pdf",
+    "listPdf": "assets/docs/onnuri-merchants-58.pdf?v=20261230d",
     "items": [
       "콩",
       "명천우아돈",
